@@ -323,3 +323,131 @@ a { color: inherit; }
   .lb-prev { left: 0.4rem; }
   .lb-next { right: 0.4rem; }
 }
+
+/* ===== About and contact page ===== */
+
+/* Leave room above a heading when a link jumps down to it, and glide there
+   only if the user has not asked for less motion. */
+html { scroll-padding-top: 2rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* Left-align the headings on this page, and size them for reading */
+.page .section h1 {
+  margin: 0 0 1.5rem;
+  font-size: 2rem;
+  text-align: left;
+}
+
+.page .section h2 {
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+  text-align: left;
+}
+
+/* Body text: 18px, roomy lines, about 65 characters wide */
+.page p {
+  max-width: 65ch;
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+/* Generous space between the about and contact sections */
+.section + .section { margin-top: 6rem; }
+
+/* The photo sits beside the text on wide screens, below it on narrow ones */
+.about-grid {
+  display: grid;
+  gap: 2rem;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .about-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 22rem); }
+}
+
+.about-photo {
+  display: block;
+  width: 100%;
+  height: auto;   /* keeps the photo's own shape, never cropped */
+  border-radius: 10px;
+}
+
+/* The address as plain, tappable text */
+.email {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text);
+}
+
+.email:hover { text-decoration: underline; }
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.5rem 0 0;
+}
+
+/* Buttons and links you can hit easily with a finger */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border: 1px solid #3a3a3e;
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover { background: #35353a; }
+
+.copy-status { color: var(--text-dim); font-size: 1rem; }
+
+/* Social links with their icons */
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.social {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  border: 1px solid #3a3a3e;
+  border-radius: 8px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.social svg { flex: none; }
+
+.social:hover { background: var(--surface); }
+
+/* Text for screen readers only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
