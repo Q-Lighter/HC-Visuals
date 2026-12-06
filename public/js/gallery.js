@@ -7,7 +7,26 @@
   var grid = document.getElementById("gallery");
   var empty = document.getElementById("gallery-empty");
   var heading = document.getElementById("gallery-title");
-  var buttons = document.querySelectorAll(".cats button");
+
+  // The phone filter panel and its button (portfolio page only)
+  var filterToggle = document.getElementById("filter-toggle");
+  var filterPanel = document.getElementById("filter-panel");
+  var sidebarCats = document.querySelector(".sidebar .cats ul");
+
+  // Copy the sidebar categories into the phone panel, so there is only
+  // one list of categories to keep up to date.
+  if (filterPanel && sidebarCats) {
+    var panelList = document.createElement("ul");
+    sidebarCats.querySelectorAll("button").forEach(function (source) {
+      var item = document.createElement("li");
+      item.appendChild(source.cloneNode(true));
+      panelList.appendChild(item);
+    });
+    filterPanel.appendChild(panelList);
+  }
+
+  // Every category button: the sidebar ones and the phone panel ones
+  var buttons = document.querySelectorAll(".cats button, .filter-panel button");
 
   // Parts of the lightbox, all found in the page
   var lightbox = document.getElementById("lightbox");
@@ -29,6 +48,10 @@
     figure.className = "shot";
     // The CSS uses this number to size the row like a justified gallery.
     figure.style.setProperty("--ratio", photo.width / photo.height);
+    // Tall photos sit beside their words on a phone (see the CSS).
+    if (photo.height > photo.width) {
+      figure.classList.add("shot--portrait");
+    }
 
     var button = document.createElement("button");
     button.type = "button";
@@ -84,6 +107,8 @@
     lastButton = button;
     paint();
     lightbox.showModal();
+    // Stop the page behind the photo from scrolling
+    document.body.classList.add("is-lightbox-open");
   }
 
   // Move through the active category, wrapping round at both ends.
@@ -121,9 +146,53 @@
     });
   }
 
+  // ===== The phone category panel =====
+  function openFilters() {
+    if (!filterPanel || !filterToggle) {
+      return;
+    }
+    filterPanel.hidden = false;
+    filterToggle.setAttribute("aria-expanded", "true");
+  }
+
+  function closeFilters() {
+    if (!filterPanel || !filterToggle) {
+      return;
+    }
+    filterPanel.hidden = true;
+    filterToggle.setAttribute("aria-expanded", "false");
+    filterToggle.focus();
+  }
+
+  if (filterToggle && filterPanel) {
+    filterToggle.addEventListener("click", function () {
+      if (filterPanel.hidden) {
+        openFilters();
+      } else {
+        filterPanel.hidden = true;
+        filterToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+
+    // Esc closes the panel, unless the phone menu is the thing that is open
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape" || filterPanel.hidden) {
+        return;
+      }
+      if (document.body.classList.contains("is-menu-open")) {
+        return;
+      }
+      closeFilters();
+    });
+  }
+
   buttons.forEach(function (button) {
     button.addEventListener("click", function () {
       show(button.textContent.trim());
+      // A choice in the phone panel closes it and goes back to its button
+      if (filterPanel && filterToggle && filterPanel.contains(button)) {
+        closeFilters();
+      }
     });
   });
 
@@ -185,9 +254,10 @@
       }
     }, { passive: true });
 
-    // Esc, the X and the dark area all fire "close", so put the keyboard
-    // back on the photo that was opened.
+    // Esc, the X and the dark area all fire "close", so let the page scroll
+    // again and put the keyboard back on the photo that was opened.
     lightbox.addEventListener("close", function () {
+      document.body.classList.remove("is-lightbox-open");
       if (lastButton && lastButton.isConnected) {
         lastButton.focus();
       }

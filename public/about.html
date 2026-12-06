@@ -7,6 +7,17 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <!-- Phone top bar. It stands in for the sidebar on small screens -->
+  <div class="topbar">
+    <button type="button" class="topbar-btn menu-toggle" id="menu-toggle"
+            aria-label="Open menu" aria-expanded="false" aria-controls="site-menu">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+        <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+
   <aside class="sidebar">
     <a class="logo" href="index.html" aria-label="Home">Logo</a>
 
@@ -16,7 +27,9 @@
         <li><a href="portfolio.html">Portfolio</a></li>
         <li><a href="about.html#about" aria-current="page">About me</a></li>
         <li><a href="about.html#contact">Contact me</a></li>
+        <li><button type="button" data-share>Share</button></li>
       </ul>
+      <p class="share-status" id="share-status" role="status"></p>
     </nav>
   </aside>
 
@@ -73,6 +86,28 @@
       </ul>
     </section>
   </main>
+
+  <!-- Full-screen phone menu. site.js fills it from the sidebar links -->
+  <dialog class="menu" id="site-menu" aria-labelledby="menu-title">
+    <button type="button" class="menu-close" id="menu-close" aria-label="Close menu">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+        <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </button>
+
+    <div class="menu-inner">
+      <h2 class="menu-title" id="menu-title">Menu</h2>
+      <ul class="menu-list" id="menu-list"></ul>
+      <p class="share-status" id="menu-share-status" role="status"></p>
+
+      <ul class="menu-logos">
+        <li>logo</li>
+        <li>logo</li>
+        <li>logo</li>
+      </ul>
+    </div>
+  </dialog>
 
   <script src="js/site.js" defer></script>
 </body>
