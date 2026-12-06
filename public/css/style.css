@@ -135,3 +135,52 @@ a { color: inherit; }
 .main { margin-left: 220px; padding: 2rem 2.25rem; }
 .main h1 { margin: 0 0 1.5rem; font-size: 1.75rem; text-align: center; }
 .state { text-align: center; color: var(--text-dim); }
+
+/* ===== Portfolio page: photo grid ===== */
+/* Rows of photos that stretch to fill the width, like a justified gallery.
+   Each photo keeps its own shape, so nothing is cropped. */
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+
+/* --ratio is the photo's width divided by its height, set in gallery.js.
+   A wider photo starts wider and grows faster, so heights match in a row. */
+.shot {
+  flex-grow: var(--ratio, 1);
+  flex-basis: calc(var(--ratio, 1) * 11rem);
+  min-width: 0;
+  margin: 0;
+  background: var(--surface);
+  border-radius: 10px;
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px 10px 0 0;
+}
+
+.shot figcaption { padding: 0.7rem 0.9rem 0.85rem; }
+
+.shot h2 {
+  margin: 0 0 0.2rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.shot p {
+  margin: 0;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+/* Narrow screens: smaller starting widths, so rows still fill the space */
+@media (max-width: 700px) {
+  .gallery { gap: 0.85rem; }
+  .shot { flex-basis: calc(var(--ratio, 1) * 6rem); }
+}

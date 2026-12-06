@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
+  <rect width="1000" height="1000" fill="#7c9bb8"/>
+  <ellipse cx="290" cy="780" rx="230" ry="80" fill="#dbe7f2"/>
+  <ellipse cx="700" cy="830" rx="260" ry="90" fill="#e8f0f8"/>
+  <polygon points="150,430 800,260 520,540" fill="#28445f"/>
+  <polygon points="470,470 560,560 500,420" fill="#1b3044"/>
+  <rect y="880" width="1000" height="120" fill="#132433"/>
+  <text x="500" y="955" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="44" fill="#ececec">Above the Clouds</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <rect width="1200" height="800" fill="#4a6b5a"/>
+  <path d="M0 560 L260 300 L520 560 Z" fill="#3c5749"/>
+  <path d="M300 620 L620 280 L940 620 Z" fill="#33503f"/>
+  <path d="M760 660 L980 420 L1200 660 Z" fill="#3c5749"/>
+  <rect y="630" width="1200" height="70" fill="#5c7d6c" opacity="0.55"/>
+  <rect y="700" width="1200" height="100" fill="#22352a"/>
+  <text x="600" y="765" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="46" fill="#ececec">Mist Valley</text>
+</svg>

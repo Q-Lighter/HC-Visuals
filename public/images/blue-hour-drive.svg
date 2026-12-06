@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <rect width="1600" height="1000" fill="#3d5a8a"/>
+  <circle cx="1250" cy="260" r="120" fill="#cfe0f5"/>
+  <rect x="380" y="520" width="840" height="230" rx="90" fill="#1f3a5c"/>
+  <rect x="560" y="440" width="420" height="140" rx="70" fill="#2a4d78"/>
+  <circle cx="580" cy="770" r="80" fill="#101d30"/>
+  <circle cx="1020" cy="770" r="80" fill="#101d30"/>
+  <rect y="850" width="1600" height="150" fill="#0f1d2e"/>
+  <text x="800" y="935" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="50" fill="#ececec">Blue Hour Drive</text>
+</svg>

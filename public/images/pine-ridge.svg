@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+  <rect width="900" height="1200" fill="#2f6b4f"/>
+  <rect y="980" width="900" height="220" fill="#1e4633"/>
+  <polygon points="180,380 300,800 60,800" fill="#173a2a"/>
+  <rect x="165" y="800" width="30" height="90" fill="#12301f"/>
+  <polygon points="430,260 590,820 270,820" fill="#12301f"/>
+  <rect x="415" y="820" width="30" height="100" fill="#0d2417"/>
+  <polygon points="700,420 820,800 580,800" fill="#173a2a"/>
+  <rect x="685" y="800" width="30" height="80" fill="#12301f"/>
+  <text x="450" y="1120" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="44" fill="#ececec">Pine Ridge</text>
+</svg>

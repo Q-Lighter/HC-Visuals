@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Portfolio | Brand Name</title>
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <aside class="sidebar">
@@ -33,8 +33,12 @@
   </aside>
 
   <main class="main">
-    <h1>All</h1>
-    <p class="state">Photos will appear here.</p>
+    <h1 id="gallery-title">All</h1>
+    <div class="gallery" id="gallery"></div>
+    <p class="state" id="gallery-empty" role="status" hidden>No photos in this category yet.</p>
   </main>
+
+  <script src="js/photos.js" defer></script>
+  <script src="js/gallery.js" defer></script>
 </body>
 </html>
