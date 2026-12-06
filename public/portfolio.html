@@ -38,6 +38,24 @@
     <p class="state" id="gallery-empty" role="status" hidden>No photos in this category yet.</p>
   </main>
 
+  <!-- Lightbox: hidden until a photo is opened -->
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightbox-title">
+    <figure class="lightbox-figure">
+      <div class="lightbox-stage">
+        <img id="lightbox-image" alt="">
+      </div>
+      <figcaption class="lightbox-caption">
+        <h2 id="lightbox-title"></h2>
+        <p id="lightbox-desc"></p>
+      </figcaption>
+    </figure>
+
+    <p class="lb-count" id="lightbox-count" aria-live="polite">1/1</p>
+    <button type="button" class="lb-btn lb-close" id="lightbox-close" aria-label="Close photo">&#10005;</button>
+    <button type="button" class="lb-btn lb-prev" id="lightbox-prev" aria-label="Previous photo">&#8249;</button>
+    <button type="button" class="lb-btn lb-next" id="lightbox-next" aria-label="Next photo">&#8250;</button>
+  </dialog>
+
   <script src="js/photos.js" defer></script>
   <script src="js/gallery.js" defer></script>
 </body>
