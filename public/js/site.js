@@ -1,3 +1,7 @@
+// What the Share button sends: always the home page, with this title and text.
+const SHARE_TITLE = "Brand Name | Photography";
+const SHARE_TEXT = "Have a look at this photography portfolio.";
+
 // Small site-wide helpers: the phone menu, the Share button, and the
 // "Copy email" button on the About page.
 (function () {
@@ -95,10 +99,11 @@
     }, 2500);
   }
 
-  // Share the page we are on: the phone's own share sheet if it has one,
-  // otherwise copy the address to the clipboard.
+  // Share the home page, from whichever page the button was pressed on:
+  // the phone's own share sheet if it has one, otherwise copy the link.
   function openShareMenu() {
-    var page = { title: document.title, url: window.location.href };
+    var homeLink = window.location.origin + "/";
+    var page = { title: SHARE_TITLE, text: SHARE_TEXT, url: homeLink };
 
     if (navigator.share) {
       navigator.share(page).catch(function () {
@@ -112,7 +117,7 @@
       return;
     }
 
-    navigator.clipboard.writeText(page.url).then(function () {
+    navigator.clipboard.writeText(homeLink).then(function () {
       sayShare("Link copied");
     }, function () {
       sayShare("Could not copy the link.");
