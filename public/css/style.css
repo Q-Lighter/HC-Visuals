@@ -1,0 +1,68 @@
+/* Colours and fonts live here, so we can change the look in one place later */
+:root {
+  --bg: #1c1c1e;
+  --text: #ececec;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 1.0625rem/1.6 var(--font);
+}
+
+a { color: inherit; }
+
+/* Clear outline when someone uses the keyboard */
+:focus-visible { outline: 3px solid #7fb4ff; outline-offset: 3px; }
+
+/* Home page: full-screen photo with the text on top */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  color: #fff;
+  /* Placeholder colour. We swap in your photo in a later step */
+  background: linear-gradient(#b98a5a, #3b3226) center / cover no-repeat;
+}
+
+/* The even dark layer over the photo */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.hero-text {
+  position: relative;   /* keeps the text above the dark layer */
+  align-self: start;
+  padding: 3rem 4rem;
+  text-align: right;
+}
+
+.hero h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  line-height: 1.05;
+}
+
+/* Plain text links, with a big area to click or tap */
+.hero nav a {
+  display: block;
+  padding: 0.6rem 0 0.6rem 1rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.hero nav a:hover { text-decoration: underline; }
+
+/* Smaller screens */
+@media (max-width: 800px) {
+  .hero-text { padding: 2rem 1.5rem; }
+}
