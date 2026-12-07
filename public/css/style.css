@@ -6,12 +6,15 @@
   --surface: #2a2a2d;
   --text-dim: #b4b4b8;
 
-  /* Home page photo. Swap these for real pictures later, for example
-     --hero-image: url("images/hero-wide.svg");
-     --hero-image-mobile: url("images/hero-tall.svg");
-     The gradients are placeholders until then. */
+  /* Home page photo. The gradients are placeholders. When the real photos
+     are added, uncomment the two lines below (and remove the gradients). */
   --hero-image: linear-gradient(#b98a5a, #3b3226);
   --hero-image-mobile: linear-gradient(#b98a5a, #3b3226);
+  /* --hero-image: url("../images/hero.webp"); */
+  /* --hero-image-mobile: url("../images/hero-mobile.webp"); */
+
+  /* Which part of the hero photo shows. Try "center", "top", or "30% 50%". */
+  --hero-focus: center;
 }
 
 * { box-sizing: border-box; }
@@ -35,8 +38,9 @@ a { color: inherit; }
   min-height: 100svh;
   display: grid;
   color: #fff;
-  /* The photo comes from --hero-image, or --hero-image-mobile on phones */
-  background: var(--hero-image) center / cover no-repeat;
+  /* The photo comes from --hero-image, or --hero-image-mobile on phones.
+     --hero-focus picks which part of it shows. */
+  background: var(--hero-image) var(--hero-focus) / cover no-repeat;
 }
 
 /* The even dark layer over the photo */
@@ -60,16 +64,44 @@ a { color: inherit; }
   line-height: 1.05;
 }
 
-/* Plain text links, with a big area to click or tap */
+/* A soft shadow keeps the white text readable on a bright photo */
+.hero h1,
+.hero nav a {
+  color: #fff;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+}
+
+/* Plain text links, with a big area to click or tap. Only the underline and
+   the colour change, so nothing moves or jumps. */
 .hero nav a {
   display: block;
   padding: 0.6rem 0 0.6rem 1rem;
   font-size: 1.5rem;
   font-weight: 600;
   text-decoration: none;
+  border-radius: 6px;
+  cursor: pointer;
 }
 
-.hero nav a:hover { text-decoration: underline; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero nav a { transition: color 150ms ease-out, text-decoration 150ms ease-out; }
+}
+
+.hero nav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+/* A white ring with a dark one outside it, so keyboard focus shows up on
+   both bright and dark parts of a photo */
+.hero nav a:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px rgba(0, 0, 0, 0.75);
+}
+
+.hero nav a:active { color: #d6d6d6; }
 
 /* ===== Sidebar (fixed, so only the page content scrolls) ===== */
 .sidebar {
@@ -668,7 +700,7 @@ body.is-lightbox-open { overflow: hidden; }
 
   /* ===== Home page ===== */
   /* A taller photo can be used on phones */
-  .hero { background: var(--hero-image-mobile) center / cover no-repeat; }
+  .hero { background: var(--hero-image-mobile) var(--hero-focus) / cover no-repeat; }
 
   /* Right-aligned, starting about a quarter of the way down the screen */
   .hero-text {
