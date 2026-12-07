@@ -103,7 +103,8 @@ a { color: inherit; }
   box-shadow: 0 0 0 7px rgba(0, 0, 0, 0.75);
 }
 
-.hero nav a:active { color: #d6d6d6; }
+/* Dimmer than white, but still at least 4.5:1 on the lightest hero photo */
+.hero nav a:active { color: #e0e0e0; }
 
 /* ===== Sidebar (fixed, so only the page content scrolls) ===== */
 .sidebar {
@@ -166,7 +167,10 @@ a { color: inherit; }
 
 /* The category list scrolls on its own if it gets long */
 .cats { display: flex; flex-direction: column; flex: 1; min-height: 0; }
-.cats h2 { margin: 0.5rem 0.75rem; font-size: 1rem; font-weight: 600; color: var(--text-dim); }
+/* The "Categories" label is plain text, not a heading, so the page's
+   headings run h1 then h2. It looks exactly the same. */
+.cats h2,
+.cats-heading { margin: 0.5rem 0.75rem; font-size: 1rem; font-weight: 600; color: var(--text-dim); }
 .cats ul { overflow-y: auto; min-height: 0; }
 
 /* ===== Main content area, to the right of the sidebar ===== */
@@ -286,8 +290,12 @@ a { color: inherit; }
 }
 
 /* Title, then description, a small gap apart */
+/* The same width as the photo area, so the caption always starts at the
+   same left edge. The minimum height stops a shorter description pulling
+   the photo area down between slides. */
 .lightbox-caption {
-  max-width: min(75vw, 100%);
+  width: min(75vw, 100%);
+  min-height: 4rem;
   text-align: center;
 }
 
@@ -306,16 +314,16 @@ a { color: inherit; }
   width: 48px;
   height: 48px;
   padding: 0;
-  border: 0;
+  border: 1px solid rgba(255, 255, 255, 0.5);
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.62);
+  background: rgba(0, 0, 0, 0.72);
   color: var(--text);
   font-size: 1.5rem;
   line-height: 1;
   cursor: pointer;
 }
 
-.lb-btn:hover { background: rgba(0, 0, 0, 0.8); }
+.lb-btn:hover { background: rgba(0, 0, 0, 0.85); }
 
 .lb-close { top: 1rem; right: 1rem; }
 
@@ -331,8 +339,9 @@ a { color: inherit; }
   left: 1rem;
   margin: 0;
   padding: 0.4rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.5);
   border-radius: 999px;
-  background: rgba(0, 0, 0, 0.62);
+  background: rgba(0, 0, 0, 0.72);
   color: var(--text);
   font-size: 1rem;
 }
@@ -374,7 +383,7 @@ html { scroll-padding-top: 2rem; }
 .page p {
   max-width: 65ch;
   font-size: 1.125rem;
-  line-height: 1.7;
+  line-height: 1.6;
 }
 
 /* Generous space between the about and contact sections */
@@ -734,7 +743,6 @@ body.is-lightbox-open { overflow: hidden; }
   /* ===== About and contact page ===== */
   .page .section h1 { font-size: 1.75rem; }
   .page .section h2 { font-size: 1.5rem; }
-  .page p { font-size: 1.0625rem; }   /* 17px */
   .section + .section { margin-top: 4rem; }
   .about-grid { gap: 1.5rem; }
 
@@ -792,7 +800,8 @@ body.is-lightbox-open { overflow: hidden; }
   }
 
   .lightbox-caption {
-    max-width: 100%;
+    width: 100%;
+    min-height: 3.75rem;   /* room for one line of description */
     padding: 0 0.25rem;
   }
 
