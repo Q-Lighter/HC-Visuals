@@ -60,6 +60,43 @@ const PAGE_SIZE = 4;
   var moreButton = document.getElementById("load-more");
   var moreStatus = document.getElementById("gallery-loaded");
 
+  // How wide the grid photo is on screen, so the browser can pick a file.
+  var GRID_SIZES = "(max-width: 600px) 100vw, (max-width: 800px) 50vw, 33vw";
+
+  // A photo can hold one file (style A) or a base name plus a list of
+  // widths (style B). These three helpers give the addresses for both.
+
+  // "images/photos/harbour-600.webp 600w, ...-1200.webp 1200w, ...", or ""
+  function srcSetFor(photo) {
+    if (!photo.base || !photo.widths || !photo.widths.length) {
+      return "";
+    }
+    return photo.widths.map(function (width) {
+      return photo.base + "-" + width + ".webp " + width + "w";
+    }).join(", ");
+  }
+
+  // The default file: the single src, or the middle of the widths.
+  function gridSrcFor(photo) {
+    if (!srcSetFor(photo)) {
+      return photo.src;
+    }
+    return photo.base + "-" + photo.widths[Math.floor(photo.widths.length / 2)] + ".webp";
+  }
+
+  // The biggest file, for the lightbox.
+  function bigSrcFor(photo) {
+    if (!srcSetFor(photo)) {
+      return photo.src;
+    }
+    return photo.base + "-" + photo.widths[photo.widths.length - 1] + ".webp";
+  }
+
+  // The words under a photo are the alt text, or the title if there is none.
+  function altFor(photo) {
+    return photo.alt || photo.title;
+  }
+
   var visible = [];      // every photo in the active category
   var shownCount = 0;    // how many of those are in the grid so far
   var current = 0;       // which of those the lightbox is showing
@@ -82,12 +119,13 @@ const PAGE_SIZE = 4;
     button.setAttribute("aria-label", "Open " + photo.title);
 
     var img = document.createElement("img");
-    img.alt = photo.title;
+    img.alt = altFor(photo);
     img.width = photo.width;
     img.height = photo.height;
     // Keep the photo's exact shape even before the picture arrives
     img.style.aspectRatio = photo.width + " / " + photo.height;
     img.loading = "lazy";
+    img.decoding = "async";
 
     button.appendChild(img);
     button.addEventListener("click", function () {
@@ -121,7 +159,14 @@ const PAGE_SIZE = 4;
       showGridError(photo, figure, button, img);
     };
 
-    img.src = photo.src;
+    // Style B gets the list of widths, so a phone picks the small file.
+    // Style A has only a src, as before.
+    var set = srcSetFor(photo);
+    if (set) {
+      img.setAttribute("srcset", set);
+      img.setAttribute("sizes", GRID_SIZES);
+    }
+    img.src = gridSrcFor(photo);
 
     // A photo from the browser's cache can be ready before we start
     // listening, so it never fires "load": check it ourselves.
@@ -157,6 +202,20 @@ const PAGE_SIZE = 4;
     figure.insertBefore(box, button);
   }
 
+  // Point the lightbox at one photo. Style B gets the same list of widths,
+  // with the biggest file as the default. Style A has only a src.
+  function setLightboxSource(photo) {
+    var set = srcSetFor(photo);
+    if (set) {
+      lbImage.setAttribute("srcset", set);
+      lbImage.setAttribute("sizes", "100vw");
+    } else {
+      lbImage.removeAttribute("srcset");
+      lbImage.removeAttribute("sizes");
+    }
+    lbImage.src = bigSrcFor(photo);
+  }
+
   // Put the photo at "current" into the lightbox.
   function paint() {
     var photo = visible[current];
@@ -168,8 +227,8 @@ const PAGE_SIZE = 4;
       lbError.hidden = true;
     }
     lbImage.hidden = false;
-    lbImage.src = photo.src;
-    lbImage.alt = photo.title;
+    setLightboxSource(photo);
+    lbImage.alt = altFor(photo);
     lbImage.width = photo.width;
     lbImage.height = photo.height;
     lbTitle.textContent = photo.title;
@@ -351,7 +410,7 @@ const PAGE_SIZE = 4;
         }
         lbError.hidden = true;
         lbImage.hidden = false;
-        lbImage.src = photo.src; // try the same photo again
+        setLightboxSource(photo); // try the same photo again, srcset and all
       });
     }
     lbPrev.addEventListener("click", function () {

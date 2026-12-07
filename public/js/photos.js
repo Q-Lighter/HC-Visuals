@@ -1,5 +1,16 @@
 // Every photo on the portfolio page lives in this list.
 // Change a photo here and the grid picks it up by itself.
+//
+// A photo can be written in two ways:
+//   A) src, width and height. The placeholder photos below use this.
+//   B) base, widths, width and height, for a real photo saved at several
+//      sizes. "base" is the folder and name with no width or extension,
+//      "widths" lists the sizes saved, and width/height are the size of
+//      the biggest file. This example means images/photos/harbour-600.webp,
+//      harbour-1200.webp and harbour-2000.webp:
+// { title: "Harbour", description: "Lisbon, spring", category: "Travel",
+//   base: "images/photos/harbour", widths: [600, 1200, 2000],
+//   width: 2000, height: 1500 }
 window.PHOTOS = [
   {
     title: "Mist Valley",

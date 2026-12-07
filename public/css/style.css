@@ -7,7 +7,9 @@
   --text-dim: #b4b4b8;
 
   /* Home page photo. The gradients are placeholders. When the real photos
-     are added, uncomment the two lines below (and remove the gradients). */
+     are added, uncomment the two lines below (and remove the gradients).
+     For best speed, export the hero photo at about 2400px wide (wide
+     version) and about 1200px wide (phone version), as WebP. */
   --hero-image: linear-gradient(#b98a5a, #3b3226);
   --hero-image-mobile: linear-gradient(#b98a5a, #3b3226);
   /* --hero-image: url("../images/hero.webp"); */
