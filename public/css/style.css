@@ -789,3 +789,115 @@ body.is-lightbox-open { overflow: hidden; }
   .menu[open] { animation: lb-fade 160ms ease-out; }
   .filter-panel:not([hidden]) { animation: lb-fade 120ms ease-out; }
 }
+
+/* ===== Back to top ===== */
+/* A round button in the bottom corner, out of sight at the top of a page.
+   visibility: hidden also keeps it out of the tab order while it is away. */
+.to-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 15;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid #3a3a3e;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.to-top.is-visible { opacity: 1; visibility: visible; }
+
+.to-top svg { display: block; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .to-top { transition: opacity 200ms ease-out, visibility 200ms; }
+}
+
+/* ===== Load more ===== */
+/* The button and its message sit under the grid, in the middle */
+.gallery-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1rem;
+  margin-top: 2rem;
+}
+
+.gallery-foot .state { margin: 0; }
+.gallery-foot .state:empty { display: none; }
+
+/* "Load more" and the photo buttons are still 44px tall (.button does that) */
+#load-more { padding: 0 1.5rem; }
+
+/* ===== Photos: shaded until they arrive ===== */
+/* The button holds the photo's space at its own shape, shaded, so nothing
+   on the page jumps when the picture appears. */
+.shot-open {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px 10px 0 0;
+  background: #3a3a3e;
+}
+
+/* The picture fades in once it has loaded */
+.shot-open img { opacity: 0; }
+
+.shot-open.is-loaded img { opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .shot-open img { transition: opacity 300ms ease-out; }
+}
+
+/* A photo that failed: a box of the same shape, with a message and a
+   Try again button */
+.shot-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  padding: 1rem;
+  border-radius: 10px 10px 0 0;
+  background: #3a3a3e;
+  text-align: center;
+}
+
+.shot-error p { margin: 0; color: var(--text-dim); }
+
+/* The same message inside the lightbox photo area */
+.lb-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  max-width: 100%;
+  padding: 1rem;
+  text-align: center;
+}
+
+.lb-error p { margin: 0; color: var(--text-dim); }
+
+/* The message shown in the grid when photos.js did not load */
+.gallery-error { flex: 1 1 100%; text-align: center; }
+
+/* The page's own display rules are stronger than the hidden attribute,
+   so these keep hidden elements properly out of sight. */
+.shot-open[hidden],
+.lightbox-stage img[hidden],
+.lb-error[hidden],
+#load-more[hidden] { display: none; }
+
+@media (max-width: 600px) {
+  /* Phone photos are rounded on every corner, so their boxes match */
+  .shot-open,
+  .shot-error { border-radius: 10px; }
+}

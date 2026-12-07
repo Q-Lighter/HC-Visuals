@@ -129,6 +129,37 @@ const SHARE_TEXT = "Have a look at this photography portfolio.";
     button.addEventListener("click", openShareMenu);
   });
 
+  // ===== Back to top =====
+  var toTop = document.getElementById("to-top");
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  if (toTop) {
+    // Out of sight until the page is about 600px down.
+    function updateTop() {
+      if (window.scrollY > 600) {
+        toTop.classList.add("is-visible");
+      } else {
+        toTop.classList.remove("is-visible");
+      }
+    }
+
+    window.addEventListener("scroll", updateTop, { passive: true });
+    updateTop();
+
+    toTop.addEventListener("click", function () {
+      // No glide when the user has asked for less motion.
+      window.scrollTo({ top: 0, behavior: calm.matches ? "auto" : "smooth" });
+
+      // Keyboard focus goes back to the top of the page. preventScroll
+      // stops the browser cutting the scroll short.
+      var top = document.querySelector("h1");
+      if (top) {
+        top.setAttribute("tabindex", "-1");
+        top.focus({ preventScroll: true });
+      }
+    });
+  }
+
   // ===== "Copy email" on the About page =====
   var button = document.getElementById("copy-email");
   var status = document.getElementById("copy-status");

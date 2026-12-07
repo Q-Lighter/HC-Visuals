@@ -60,6 +60,12 @@
     <h1 id="gallery-title">All</h1>
     <div class="gallery" id="gallery"></div>
     <p class="state" id="gallery-empty" role="status" hidden>No photos in this category yet.</p>
+
+    <!-- "Load more" and the message read out when photos arrive -->
+    <div class="gallery-foot">
+      <p class="state" id="gallery-loaded" role="status"></p>
+      <button type="button" class="button" id="load-more" hidden>Load more</button>
+    </div>
   </main>
 
   <!-- Lightbox: hidden until a photo is opened -->
@@ -67,6 +73,11 @@
     <figure class="lightbox-figure">
       <div class="lightbox-stage">
         <img id="lightbox-image" alt="">
+        <!-- Shown instead of the photo when it cannot be loaded -->
+        <div class="lb-error" id="lightbox-error" hidden>
+          <p>This photo could not be loaded.</p>
+          <button type="button" class="button" id="lightbox-retry">Try again</button>
+        </div>
       </div>
       <figcaption class="lightbox-caption">
         <h2 id="lightbox-title"></h2>
@@ -101,6 +112,14 @@
       </ul>
     </div>
   </dialog>
+
+  <!-- Back to top: out of sight until the page is scrolled down a bit -->
+  <button type="button" class="to-top" id="to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+      <path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
 
   <script src="js/photos.js" defer></script>
   <script src="js/gallery.js" defer></script>
